@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byron "Baenovu" November | Portfolio</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Feather Icons CDN for clean, vector icons -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <!-- REQUIRED FIX: Three.js Dependency for Vanta.js Globe -->
+    <!-- The Vanta Globe effect requires Three.js to be loaded first, which resolves the 'reading Group' error. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Vanta.js for the interactive Globe background -->
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Fixed container for Vanta background to cover the whole viewport */
+        .globe-container {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3; 
+        }
+        /* Custom gradient for titles and highlights */
+        .text-gradient {
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* Hover effect for project cards */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25); 
+        }
+        /* Navigation link hover underline effect */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #8b5cf6;
+            transition: width 0.3s;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <!-- Vanta.js Globe Background Container -->
+    <div id="globe" class="globe-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-gray-900 bg-opacity-90 backdrop-blur-md z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-xl font-bold text-gradient">Baenovu</span>
+                </div>
+                <!-- Desktop Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-6">
+                        <a href="#home" class="nav-link text-sm font-medium hover:text-purple-400">Home</a>
+                        <a href="#work" class="nav-link text-sm font-medium hover:text-purple-400">Work</a>
+                        <a href="#about" class="nav-link text-sm font-medium hover:text-purple-400">About</a>
+                        <a href="#contact" class="nav-link text-sm font-medium hover:text-purple-400">Contact</a>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="p-2 rounded-md hover:text-purple-400 focus:outline-none">
+                        <i data-feather="menu" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-purple-400 hover:bg-gray-800 transition duration-150">Home</a>
+                <a href="#work" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 transition duration-150">Work</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 transition duration-150">About</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 transition duration-150">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex items-center">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                        <span class="block">Hi, I'm</span>
+                        <span class="text-gradient">Byron November</span>
+                    </h1>
+                    <h2 class="text-xl md:text-2xl text-purple-300 mb-8">Creative Developer & Digital Alchemist</h2>
+                    <p class="text-gray-300 mb-8 max-w-lg">
+                        I craft immersive digital experiences that blend aesthetics with functionality. Let's build something extraordinary together.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#work" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300 shadow-xl shadow-purple-900/50">
+                            View My Work
+                        </a>
+                        <a href="#contact" class="border border-purple-600 text-purple-400 hover:bg-purple-900 hover:bg-opacity-30 px-6 py-3 rounded-lg font-medium transition duration-300">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="relative w-full h-80 md:h-96 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-purple-600 ring-opacity-50">
+                        <!-- Placeholder image for the hero section -->
+                        <img src="https://placehold.co/1024x576/6d28d9/ffffff?text=Creative+Coding" alt="Byron November" class="w-full h-full object-cover opacity-90">
+                    </div>
+                    <div class="absolute -bottom-5 -right-5 bg-gray-800 p-4 rounded-lg shadow-xl border border-purple-700">
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 rounded-full bg-purple-500 animate-pulse mr-2"></div>
+                            <span class="text-sm text-gray-300">Currently available for projects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Section -->
+        <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Selected <span class="text-gradient">Projects</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">A curated selection of my recent work and experiments, blending code and design.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: Nebula Dashboard -->
+                <div class="card-hover bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="https://placehold.co/640x360/4f46e5/ffffff?text=Nebula+Dashboard" alt="Project 1" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-semibold px-3 py-1 bg-purple-900 bg-opacity-50 text-purple-300 rounded-full">Web App</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Nebula Dashboard</h3>
+                        <p class="text-gray-400 text-sm mb-4">An analytics dashboard with real-time data visualization and custom reporting features.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">React</span>
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">D3.js</span>
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Pulse Fitness -->
+                <div class="card-hover bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="https://placehold.co/640x360/db2777/ffffff?text=Pulse+Fitness" alt="Project 2" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-semibold px-3 py-1 bg-pink-900 bg-opacity-50 text-pink-300 rounded-full">Mobile App</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Pulse Fitness</h3>
+                        <p class="text-gray-400 text-sm mb-4">A health tracking application with AI-powered workout recommendations and nutrition planning.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">Flutter</span>
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">Firebase</span>
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">TensorFlow Lite</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Aurora Design System -->
+                <div class="card-hover bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="https://placehold.co/640x360/06b6d4/ffffff?text=Aurora+Design" alt="Project 3" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-semibold px-3 py-1 bg-blue-900 bg-opacity-50 text-blue-300 rounded-full">Web Design</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Aurora Design System</h3>
+                        <p class="text-gray-400 text-sm mb-4">A comprehensive design system with UI components, patterns and style guidelines.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">Figma</span>
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">Storybook</span>
+                            <span class="text-xs px-2 py-1 bg-gray-700 rounded-full text-gray-300">CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <a href="#" class="inline-flex items-center text-purple-400 hover:text-purple-300 transition duration-300 group">
+                    <span>View All Projects</span>
+                    <i data-feather="arrow-right" class="ml-2 w-4 h-4 transition duration-300 group-hover:translate-x-1"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gray-800 rounded-2xl shadow-2xl border border-gray-700">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">About <span class="text-gradient">Me</span></h2>
+                    <p class="text-gray-300 mb-6">
+                        I'm a multidisciplinary developer with a passion for creating digital experiences that are both beautiful and functional. With over 8 years of experience, I've worked with startups and established companies to bring their visions to life.
+                    </p>
+                    <p class="text-gray-300 mb-8">
+                        My approach combines technical expertise with creative problem-solving. I believe in building products that are intuitive, accessible, and delightful to use. I am a strong advocate for **UX-first development** and clean, modern code architectures.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center">
+                            <i data-feather="award" class="text-purple-400 mr-2 w-5 h-5"></i>
+                            <span class="text-sm text-gray-300">8+ Years Experience</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="coffee" class="text-purple-400 mr-2 w-5 h-5"></i>
+                            <span class="text-sm text-gray-300">UX-First Approach</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="code" class="text-purple-400 mr-2 w-5 h-5"></i>
+                            <span class="text-sm text-gray-300">Full-Stack Skills</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="compass" class="text-purple-400 mr-2 w-5 h-5"></i>
+                            <span class="text-sm text-gray-300">Problem Solver</span>
+                        </div>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-purple-400 hover:text-purple-300 transition duration-300 group">
+                        <span>Download Resume</span>
+                        <i data-feather="download" class="ml-2 w-4 h-4 transition duration-300 group-hover:translate-y-0.5"></i>
+                    </a>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="relative">
+                        <div class="w-full h-80 md:h-96 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-purple-600 ring-opacity-50">
+                            <!-- Placeholder image for the about section -->
+                            <img src="https://placehold.co/640x360/4c1d95/ffffff?text=My+Workspace" alt="About Byron" class="w-full h-full object-cover opacity-90">
+                        </div>
+                        <div class="absolute -bottom-5 -left-5 bg-gray-900 p-4 rounded-xl shadow-xl border border-purple-700 w-2/3 sm:w-auto">
+                            <h4 class="font-bold mb-1 text-purple-400">Core Tech Stack</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs px-3 py-1 bg-purple-900 bg-opacity-30 text-purple-300 rounded-full">React</span>
+                                <span class="text-xs px-3 py-1 bg-purple-900 bg-opacity-30 text-purple-300 rounded-full">Node.js</span>
+                                <span class="text-xs px-3 py-1 bg-purple-900 bg-opacity-30 text-purple-300 rounded-full">Typescript</span>
+                                <span class="text-xs px-3 py-1 bg-purple-900 bg-opacity-30 text-purple-300 rounded-full">Figma</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In <span class="text-gradient">Touch</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Have a project in mind or want to collaborate? I'd love to hear from you. Fill out the form or use the contact links below.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <form id="contact-form" class="space-y-6 bg-gray-800 p-8 rounded-xl shadow-2xl border border-gray-700">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none transition duration-300" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none transition duration-300" placeholder="your.email@example.com">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                            <textarea id="message" rows="5" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none transition duration-300" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300 flex items-center justify-center shadow-md shadow-purple-900/50">
+                            <span>Send Message</span>
+                            <i data-feather="send" class="ml-2 w-4 h-4"></i>
+                        </button>
+                        <!-- Submission Message Box (replaces alert()) -->
+                        <div id="submission-message" class="hidden mt-4 p-3 rounded-lg text-center bg-green-900 text-green-300 border border-green-700">
+                            Thank you for your message! I will get back to you shortly.
+                        </div>
+                    </form>
+                </div>
+                <div>
+                    <div class="bg-gray-800 rounded-xl p-8 h-full shadow-2xl border border-gray-700">
+                        <h3 class="text-xl font-bold mb-6 text-white">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="w-10 h-10 rounded-full bg-purple-900 bg-opacity-30 flex items-center justify-center text-purple-400">
+                                        <i data-feather="mail"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-400">Email</h4>
+                                    <a href="mailto:hello@baenovu.dev" class="text-purple-400 hover:text-purple-300 transition duration-300">hello@baenovu.dev</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="w-10 h-10 rounded-full bg-purple-900 bg-opacity-30 flex items-center justify-center text-purple-400">
+                                        <i data-feather="map-pin"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-400">Location</h4>
+                                    <p class="text-gray-300">Digital Nomad • Available Worldwide</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="w-10 h-10 rounded-full bg-purple-900 bg-opacity-30 flex items-center justify-center text-purple-400">
+                                        <i data-feather="clock"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-400">Availability</h4>
+                                    <p class="text-gray-300">Monday - Friday • 9AM - 6PM GMT</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-12">
+                            <h3 class="text-xl font-bold mb-6 text-white">Follow Me</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-700 hover:bg-purple-600 flex items-center justify-center text-gray-300 hover:text-white transition duration-300" aria-label="Github">
+                                    <i data-feather="github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-700 hover:bg-blue-600 flex items-center justify-center text-gray-300 hover:text-white transition duration-300" aria-label="Twitter">
+                                    <i data-feather="twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-700 hover:bg-blue-800 flex items-center justify-center text-gray-300 hover:text-white transition duration-300" aria-label="LinkedIn">
+                                    <i data-feather="linkedin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-700 hover:bg-pink-600 flex items-center justify-center text-gray-300 hover:text-white transition duration-300" aria-label="Instagram">
+                                    <i data-feather="instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gray-800 mt-12">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-bold text-gradient">Baenovu</span>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-gray-400 text-sm">&copy; 2023 Byron "Baenovu" November. All rights reserved.</p>
+                <p class="text-gray-500 text-xs mt-1">Design inspired by cosmic code and modern aesthetics</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Initialize Vanta.js Globe
+        // This must be run AFTER the Vanta script tag loads, which it does above.
+        VANTA.GLOBE({
+            el: "#globe",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x5b21b6, // Deep Purple
+            backgroundColor: 0x111827, // Dark Gray-Blue (matching Tailwind bg-gray-900)
+            size: 0.8
+        });
+
+        // 2. Mobile Menu Toggle Logic
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuButton.addEventListener('click', function() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            
+            // Toggle the icon between 'menu' and 'x'
+            if (isHidden) {
+                menuIcon.setAttribute('data-feather', 'menu');
+            } else {
+                menuIcon.setAttribute('data-feather', 'x');
+            }
+            // Re-initialize feather icons to draw the new icon
+            feather.replace(); 
+        });
+
+        // 3. Smooth Scrolling and Mobile Menu Closure
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // If the link is clicked inside the mobile menu, close it
+                if (this.closest('#mobile-menu')) {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.setAttribute('data-feather', 'menu');
+                    feather.replace();
+                }
+
+                e.preventDefault();
+                // Scroll to the target section with smooth behavior
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 4. Simple Form Submission Handler (simulates success without a backend)
+        const contactForm = document.getElementById('contact-form');
+        const submissionMessage = document.getElementById('submission-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual form submission
+            
+            // Show the success message (replaces alert())
+            submissionMessage.classList.remove('hidden');
+            
+            // Clear the form fields
+            contactForm.reset();
+
+            // Hide the message after 5 seconds
+            setTimeout(() => {
+                submissionMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+        // 5. Initialize Feather Icons
+        // This ensures all the icons (like github, mail, code) are rendered as SVGs
+        feather.replace();
+    </script>
+</body>
+</html>
